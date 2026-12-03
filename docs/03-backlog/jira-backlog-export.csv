@@ -1,0 +1,23 @@
+Issue Type,Issue Key,Summary,Epic Link,Story Points,Priority,RICE Score,Sprint,Status,Owner Role,Acceptance Criteria Summary
+Epic,AIEVAL-E1,Unified Agent Telemetry & PostgreSQL Eval Store,,21,Highest,6.38,Sprint 1-2,Done,Product Owner,Ingest 100% of Support/HR/IT traces with PII masking in <60s
+Story,AIEVAL-101,Ingest Zendesk Support Agent traces with RAG chunks to PostgreSQL,AIEVAL-E1,5,Highest,6.38,Sprint 1,Done,Data Engineer,Async webhook ingestion with token cost & chunk IDs persisted
+Story,AIEVAL-102,Ingest Workday HR Assistant & ServiceNow IT Agent traces,AIEVAL-E1,5,Highest,6.38,Sprint 1,Done,Backend Engineer,Normalized multi-domain trace schema in eval.interaction_traces
+Story,AIEVAL-103,Implement Presidio PII redaction pipeline prior to DB persistence,AIEVAL-E1,3,Highest,6.38,Sprint 2,Done,Security/Backend,Zero raw SSN/card/email stored; pii_redacted audit flag logged
+Epic,AIEVAL-E2,Automated LLM-as-a-Judge Pipeline (Azure OpenAI),,21,Highest,6.38,Sprint 3-4,Done,Product Owner,Automated 4-dimension scoring with >=85% Cohen's Kappa agreement
+Story,AIEVAL-104,Build Azure OpenAI GPT-4o Faithfulness & Hallucination Judge,AIEVAL-E2,8,Highest,6.38,Sprint 3,Done,AI Engineer,Structured JSON output with claim-level citations and confidence score
+Story,AIEVAL-105,Implement Domain-Weighted Policy Safety Rubric (HR/Support/IT),AIEVAL-E2,5,High,6.10,Sprint 3,Done,AI Engineer + QA,HR critical policy tier triggers zero-tolerance flag on violations
+Story,AIEVAL-106,Curate & version 450-case Golden Calibration Dataset in PostgreSQL,AIEVAL-E2,5,High,5.80,Sprint 4,Done,QA Ops Lead,150 stratified cases per domain with dual human ground-truth labels
+Story,AIEVAL-107,Judge vs Human Cohen's Kappa calibration script & threshold report,AIEVAL-E2,3,High,5.80,Sprint 4,Done,AI Engineer,Automated Kappa >=0.85 validation before enabling auto-pass
+Epic,AIEVAL-E3,Confidence-Based HITL Triage & Trace Inspector UI,,18,Highest,8.10,Sprint 5-7,Done,Product Owner,Reduce QA analyst review effort by >=35% via smart triage & split UI
+Story,AIEVAL-201,Confidence-based HITL triage routing engine,AIEVAL-E3,8,Highest,8.10,Sprint 5,Done,Backend Engineer,Route confidence<0.78 or hallucination=true; auto-pass >=0.85 + 3% audit
+Story,AIEVAL-202,Split-screen Trace & RAG Chunk Inspector (Figma Spec v1.2),AIEVAL-E3,5,High,5.32,Sprint 6,Done,Frontend Engineer,Left conversation highlights + right RAG source chunks + hotkey submit
+Story,AIEVAL-203,Root cause taxonomy tagging & analyst calibration mode,AIEVAL-E3,5,Medium,4.90,Sprint 7,Done,Frontend Engineer,4 root-cause tags persisted to eval.human_reviews + IAA tracking
+Epic,AIEVAL-E4,Power BI Executive & Operational Dashboards,,13,High,4.80,Sprint 7-8,Done,Product Owner,6 core KPIs live in Power BI with domain & prompt version slicing
+Story,AIEVAL-301,PostgreSQL KPI materialized views & semantic data contracts,AIEVAL-E4,5,High,4.80,Sprint 7,Done,Data Engineer,Daily + 15-min incremental refresh views for all 6 core KPIs
+Story,AIEVAL-302,Power BI Executive Scorecard & Ops Drill-Through Report,AIEVAL-E4,8,High,4.80,Sprint 8,Done,BI Engineer,4 dashboard pages matching PO wireframe & DAX formulas
+Epic,AIEVAL-E5,CI/CD Regression Gate & A/B Experimentation,,16,High,4.32,Sprint 9-11,Done,Product Owner,Block prompt regressions in CI/CD & enable statistical A/B evals
+Story,AIEVAL-401,GitHub Actions CI/CD Golden Dataset Regression Gate,AIEVAL-E5,8,High,4.32,Sprint 9,Done,AI Platform Eng,Standard 35-min suite + 4-min emergency hotfix smoke lane
+Story,AIEVAL-402,Real-time Slack/Teams Hallucination Spike Alerting,AIEVAL-E5,3,High,3.89,Sprint 10,Done,Backend Engineer,Alert when rolling 2h hallucination rate >6% per domain
+Story,AIEVAL-403,Prompt & Model A/B Experiment Comparison Dashboard,AIEVAL-E5,5,Medium,3.20,Sprint 11,Done,BI + AI Engineer,Side-by-side variant metrics with statistical significance badge
+Story,AIEVAL-501,Cost-per-Interaction & GPT-4o vs 4o-mini Routing Advisor,AIEVAL-E5,5,Medium,2.63,Sprint 12,In Progress,Data + AI Eng,Identify low-complexity intents eligible for 4o-mini downgrade
+Story,AIEVAL-502,SOC 2 Immutable Compliance Audit Pack Exporter,AIEVAL-E5,5,Medium,2.06,Sprint 12,Backlog,Backend Engineer,Signed CSV/PDF audit export for Risk & Compliance quarterly review
